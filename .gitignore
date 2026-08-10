@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.deep-refactor/
+node_modules/
+dist/
+coverage/

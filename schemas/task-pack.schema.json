@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jon-devlapaz/deep-refactor-system-design-improvement/schemas/task-pack.schema.json",
+  "title": "Deep Refactor Task Pack",
+  "description": "A frozen set of blinded fresh-reader tasks for one bounded experiment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packId",
+    "frozenAt",
+    "baseRevision",
+    "scope",
+    "objective",
+    "rubricVersion",
+    "tasks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "packId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frozenAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "baseRevision": {
+      "type": "string",
+      "minLength": 7
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubricVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "kind",
+        "prompt",
+        "answerKey",
+        "requiredInvariants",
+        "allowedTools",
+        "tokenBudget",
+        "timeBudgetMs"
+      ],
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "owner-localization",
+            "impact-prediction",
+            "safe-extension",
+            "follow-up-change"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answerKey": {
+          "type": "object",
+          "description": "Evaluator-controlled facts and acceptable alternatives. Never expose to the mutator or reader.",
+          "additionalProperties": true
+        },
+        "requiredInvariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allowedTools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tokenBudget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeBudgetMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}
